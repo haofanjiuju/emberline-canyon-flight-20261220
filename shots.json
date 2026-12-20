@@ -1,0 +1,6 @@
+[
+  { "name": "1-cover.jpg", "query": "?shot=cover" },
+  { "name": "2-fire-drop.jpg", "query": "?shot=fire" },
+  { "name": "3-camp-cockpit.jpg", "query": "?shot=camp" },
+  { "name": "4-mesa-strip.jpg", "query": "?shot=runway" }
+]
