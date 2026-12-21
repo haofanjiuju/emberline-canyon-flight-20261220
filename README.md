@@ -1,4 +1,4 @@
-# EMBERLINE — Canyon Fire Patrol
+# EMBERLINE — Canyon Fire Patrol: 6-Mission Biplane Flight Game (Rings, Water Drops, Cockpit View)
 
 [![make.fun bounty](https://make.fun/badge/best-flight-game-20261220-1200.svg)](https://make.fun/bounty/best-flight-game-20261220-1200)
 [![rank](https://make.fun/badge/best-flight-game-20261220-1200/haofanjiuju/emberline-canyon-flight-20261220/rank.svg)](https://make.fun/bounty/best-flight-game-20261220-1200)

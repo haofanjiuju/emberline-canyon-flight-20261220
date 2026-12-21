@@ -45,7 +45,7 @@ export class Renderer {
     const cr = Math.cos(roll), sr = Math.sin(roll);
     const right = r0.map((v, i) => v * cr + u0[i] * sr);
     const up = u0.map((v, i) => v * cr - r0[i] * sr);
-    const back = cockpit ? -3 : 44, lift = cockpit ? 2.4 : 13.5;
+    const back = cockpit ? -3 : 36, lift = cockpit ? 2.4 : 11;
     const pos = [
       s.x - f[0] * back + u0[0] * lift,
       s.y - f[1] * back + u0[1] * lift,
@@ -427,7 +427,7 @@ export class Renderer {
       const p = this.project(cam,
         fire.x + ph * ph * 150 + sway, gy + 14 + ph * 265, fire.z - ph * 26);
       if (!p) continue;
-      const r = (9 + ph * 52) * u;
+      const r = (10 + ph * 58) * u;
       const g = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, r);
       const dark = ph < 0.35;
       g.addColorStop(0, dark ? `rgba(52,38,44,${0.52 * (1 - ph)})` : `rgba(112,84,92,${0.4 * (1 - ph)})`);
@@ -437,19 +437,19 @@ export class Renderer {
     }
     // Scorched ground + glow.
     ctx.fillStyle = 'rgba(38,24,26,0.66)';
-    ctx.beginPath(); ctx.ellipse(base.x, base.y, 52 * u, 13 * u, 0, 0, Math.PI * 2); ctx.fill();
-    const glow = ctx.createRadialGradient(base.x, base.y - 12 * u, 2, base.x, base.y - 12 * u, 120 * u);
+    ctx.beginPath(); ctx.ellipse(base.x, base.y, 58 * u, 14 * u, 0, 0, Math.PI * 2); ctx.fill();
+    const glow = ctx.createRadialGradient(base.x, base.y - 12 * u, 2, base.x, base.y - 12 * u, 135 * u);
     glow.addColorStop(0, 'rgba(255,170,70,0.55)');
     glow.addColorStop(1, 'rgba(255,110,40,0)');
     ctx.fillStyle = glow;
-    ctx.beginPath(); ctx.arc(base.x, base.y - 12 * u, 120 * u, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(base.x, base.y - 12 * u, 135 * u, 0, Math.PI * 2); ctx.fill();
     // Flame tongues.
     for (let i = 0; i < 17; i++) {
       const fx = fire.x + (hash2(i, fire.z) - 0.5) * 76;
       const fz = fire.z + (hash2(fire.z, i) - 0.5) * 56;
       const p = this.project(cam, fx, terrainHeight(fx, fz), fz);
       if (!p) continue;
-      const fh = (20 + hash2(i, 9) * 30) * u * (1 + Math.sin(time * 9 + i * 2.4) * 0.22);
+      const fh = (24 + hash2(i, 9) * 36) * u * (1 + Math.sin(time * 9 + i * 2.4) * 0.22);
       const fw = fh * 0.34;
       const g = ctx.createLinearGradient(p.x, p.y, p.x, p.y - fh);
       g.addColorStop(0, 'rgba(255,92,32,0.92)');
@@ -558,7 +558,7 @@ export class Renderer {
           const q = this.project(cam, x, y, z);
           if (!q) continue;
           ctx.fillStyle = i % 3 ? 'rgba(168,226,255,0.82)' : 'rgba(255,255,255,0.9)';
-          ctx.beginPath(); ctx.arc(q.x, q.y, clamp(q.scale * (1.05 + i * 0.07), 1.4, 8), 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(q.x, q.y, clamp(q.scale * (1.3 + i * 0.09), 1.6, 9.5), 0, Math.PI * 2); ctx.fill();
         }
       } else {
         const open = clamp((d.t - 0.55) / 0.5, 0, 1);

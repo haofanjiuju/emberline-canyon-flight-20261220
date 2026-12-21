@@ -1,5 +1,6 @@
-// EMBERLINE — Canyon Fire Patrol. Boot, fixed-step loop, camera, and the
-// ?shot= scenes the screenshots are taken from (real renders, posed state).
+// EMBERLINE — Canyon Fire Patrol: 6-mission biplane flight game (rings, river
+// scoop, water drops, camp supply, mesa climb, landing; chase + cockpit views).
+// Boot, fixed-step loop, camera, and the ?shot= screenshot scenes (real renders).
 
 import { STEP, BEST_KEY } from './config.js';
 import { createState, stepFlight } from './physics.js';
@@ -66,41 +67,41 @@ function poseShot(name) {
   const s = state;
   s.mode = 'flying';
   if (name === 'cover') {
-    s.z = 1080; s.x = centreX(s.z) - 26; s.y = 138;
+    s.z = RINGS[1].z - 232; s.x = centreX(s.z) - 30; s.y = RINGS[1].y - 8;
     s.heading = aim(s.x, s.z, RINGS[1].x, RINGS[1].z);
-    s.pitch = 0.03; s.roll = -0.24; s.speed = 63; s.throttle = 0.74;
+    s.pitch = 0.02; s.roll = -0.3; s.speed = 63; s.throttle = 0.74;
     s.mission = 0; s.sub = 1; RINGS[0].passed = true;
     s.water = 38; s.fuel = 88; s.score = 200; s.time = 74;
     simTime = 12.6;
   } else if (name === 'fire') {
     const f = FIRES[0];
-    s.z = f.z - 465; s.x = f.x + 118; s.y = terrainHeight(f.x, f.z) + 86;
-    s.heading = aim(s.x, s.z, f.x, f.z) + 0.3;
-    s.pitch = -0.07; s.roll = 0.34; s.speed = 58; s.throttle = 0.62;
+    s.z = f.z - 282; s.x = f.x + 72; s.y = terrainHeight(f.x, f.z) + 74;
+    s.heading = aim(s.x, s.z, f.x, f.z) + 0.22;
+    s.pitch = -0.08; s.roll = 0.36; s.speed = 58; s.throttle = 0.62;
     s.mission = 2; s.sub = 0; s.water = 50; s.fuel = 71; s.score = 1100; s.time = 286;
     s.drops.push({
-      kind: 'water', x: f.x - Math.sin(s.heading) * 64,
-      y: terrainHeight(f.x, f.z) + 40,
-      z: f.z - Math.cos(s.heading) * 64,
-      vx: Math.sin(s.heading) * s.speed, vy: -23, vz: Math.cos(s.heading) * s.speed, t: 1.15,
+      kind: 'water', x: f.x - Math.sin(s.heading) * 14,
+      y: terrainHeight(f.x, f.z) + 24,
+      z: f.z - Math.cos(s.heading) * 14,
+      vx: Math.sin(s.heading) * 40, vy: -24, vz: Math.cos(s.heading) * 40, t: 1.0,
     });
     simTime = 31.4;
   } else if (name === 'camp') {
     cockpit = true;
-    s.z = CAMP.z - 365; s.x = CAMP.x - 132; s.y = terrainHeight(CAMP.x, CAMP.z) + 108;
+    s.z = CAMP.z - 252; s.x = CAMP.x - 78; s.y = terrainHeight(CAMP.x, CAMP.z) + 82;
     s.heading = aim(s.x, s.z, CAMP.x, CAMP.z);
-    s.pitch = -0.1; s.roll = -0.13; s.speed = 54; s.throttle = 0.58;
+    s.pitch = -0.12; s.roll = -0.14; s.speed = 54; s.throttle = 0.58;
     s.mission = 3; s.sub = 0; s.water = 12; s.fuel = 58; s.score = 2150; s.time = 452;
     FIRES.forEach((f) => { f.out = true; });
     s.drops.push({
-      kind: 'crate', x: CAMP.x - 26, y: terrainHeight(CAMP.x, CAMP.z) + 58,
-      z: CAMP.z - 92, vx: 7, vy: -6.5, vz: 13, t: 2.3,
+      kind: 'crate', x: CAMP.x - 18, y: terrainHeight(CAMP.x, CAMP.z) + 44,
+      z: CAMP.z - 58, vx: 6, vy: -6, vz: 11, t: 2.3,
     });
     simTime = 47.9;
   } else if (name === 'runway') {
-    s.z = RUNWAY.z0 - 395; s.x = RUNWAY.x + 10; s.y = RUNWAY.alt + 44;
-    s.heading = aim(s.x, s.z, RUNWAY.x, RUNWAY.z0 + 220);
-    s.pitch = -0.045; s.roll = 0.05; s.speed = 47; s.throttle = 0.34;
+    s.z = RUNWAY.z0 - 262; s.x = RUNWAY.x + 8; s.y = RUNWAY.alt + 36;
+    s.heading = aim(s.x, s.z, RUNWAY.x, RUNWAY.z0 + 200);
+    s.pitch = -0.05; s.roll = 0.04; s.speed = 47; s.throttle = 0.34;
     s.mission = 5; s.sub = 0; s.water = 0; s.fuel = 41; s.damage = 9;
     s.score = 2850; s.time = 638;
     FIRES.forEach((f) => { f.out = true; });
